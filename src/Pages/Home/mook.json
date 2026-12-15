@@ -1,4 +1,4 @@
 [
-  { "id": 101, "nome": "João Paulo", "idade": 25, "email": "jp@eld.com.br"},
-  { "id": 102, "nome": "Laura", "idade": 27, "email": "Laura@email.com"}
+  { "id": 101, "name": "João Paulo", "age": 25, "email": "jp@eld.com.br"},
+  { "id": 102, "name": "Laura", "age": 27, "email": "Laura@email.com"}
 ]

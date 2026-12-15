@@ -1,33 +1,33 @@
 import { useState, useRef } from 'react'
 import './styles.css'
 import Trash from '../../assets/trash.png'
-import usuarios from './mook.json'
+import Users from './mook.json'
 import { handleSubmit, deleteUser} from '../../Hooks/Home'
   
 function Home() {
 
-  const inputNome  = useRef()
-  const inputIdade = useRef()
-  const inputEmail = useRef()
+  const InputName  = useRef()
+  const InputAge = useRef()
+  const InputEmail = useRef()
 
-  const [user, setUser] = useState(usuarios)
+  const [user, setUser] = useState(Users)
 
   return (
   <div className='container'>
     <form>
       <h1>Cadastro de Usuário</h1>
-      <input placeholder="Nome"   type="text" ref={inputNome} />
-      <input placeholder="Idade"  type="text" ref={inputIdade} />
-      <input placeholder="E-mail" type="email" ref={inputEmail} />
+      <input placeholder="Name"   type="text" ref={InputName} />
+      <input placeholder="Age"  type="text" ref={InputAge} />
+      <input placeholder="Email" type="email" ref={InputEmail} />
 
-      <button type="button" onClick={() => handleSubmit(inputNome, inputIdade, inputEmail, user, setUser)}>Cadastrar</button>
+      <button type="button" onClick={() => handleSubmit(InputName, InputAge, InputEmail, user, setUser)}>Sing Up</button>
     </form>
 
     {user.map(user => (
       <div className='Card_User' key={user.id}>
         <div>
-          <p>Nome:  <span>{user.nome}</span></p>
-          <p>Idade: <span>{user.idade}</span></p>
+          <p>Name:  <span>{user.name}</span></p>
+          <p>Age: <span>{user.age}</span></p>
           <p>Email: <span>{user.email}</span></p>
 
           <button className="delete" type="button" onClick={() => deleteUser(user.id, setUser)}>

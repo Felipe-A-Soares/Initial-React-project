@@ -1,27 +1,27 @@
-export function handleSubmit(nome, idade, email, user, setUser) {
-  const nomeValue = nome.current.value
-  const idadeValue = idade.current.value
+export function handleSubmit(name, age, email, user, setUser) {
+  const nameValue = name.current.value
+  const ageValue = age.current.value
   const emailValue = email.current.value
 
-  if (!nomeValue || !idadeValue || !emailValue) {
+  if (!nameValue || !ageValue || !emailValue) {
     alert('Preencha todos os campos')
     return
   }
 
   const newUser = {
     id: user.length ? Math.max(...user.map(item => item.id)) + 1 : 1,
-    nome: nomeValue,
-    idade: idadeValue,
+    name: nameValue,
+    age: ageValue,
     email: emailValue
   }
 
   setUser([...user, newUser])
 
-  nome.current.value = ''
-  idade.current.value = ''
-  email.current.value = ''
+  InputName.current.value = ''
+  InputAge.current.value = ''
+  InputEmail.current.value = ''
 
-  alert('Usuário cadastrado com sucesso!')
+  alert('User registered successfully!')
 }
 
 export function deleteUser(id, setUser) {
