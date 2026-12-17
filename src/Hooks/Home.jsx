@@ -1,29 +1,47 @@
-export function handleSubmit(name, age, email, user, setUser) {
-  const nameValue = name.current.value
-  const ageValue = age.current.value
-  const emailValue = email.current.value
+import api from '../services/api'
 
-  if (!nameValue || !ageValue || !emailValue) {
-    alert('Preencha todos os campos')
+export async function getUsers(setUser) {
+  try {
+    const response = await api.get('/users')
+    setUser(response.data)
+  } catch (error) {
+    console.error('Error fetching users:', error)
+  }
+}
+
+export async function CreateUser(Name, Age, Email, setUser) {
+
+  if (!Name.current.value || !Age.current.value || !Email.current.value) {
+    alert('Please fill in all fields.')
     return
   }
 
   const newUser = {
-    id: user.length ? Math.max(...user.map(item => item.id)) + 1 : 1,
-    name: nameValue,
-    age: ageValue,
-    email: emailValue
+    name: Name.current.value,
+    age: parseInt(Age.current.value),
+    email: Email.current.value
+  }
+  Name.current.value = ''
+  Age.current.value = ''
+  Email.current.value = ''
+  try {
+    const response = await api.post('/users', newUser)
+    setUser(prevUsers => [...prevUsers,{ ...newUser, _id: response.data.userId }
+    ])
+    return true
+  } catch (error) {
+    console.error('Error creating user:', error)
+    return false
   }
 
-  setUser([...user, newUser])
-
-  InputName.current.value = ''
-  InputAge.current.value = ''
-  InputEmail.current.value = ''
-
-  alert('User registered successfully!')
+  
 }
 
-export function deleteUser(id, setUser) {
-  setUser(Users_atuais => Users_atuais.filter(user => user.id !== id))
+export async function deleteUser(id, setUser) {
+  try {
+    await api.delete(`/users/${id}`)
+    setUser(prevUsers => prevUsers.filter(user => user._id !== id))
+  } catch (error) {
+    console.error('Error deleting user:', error)
+  }
 }
