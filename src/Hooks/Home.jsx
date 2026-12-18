@@ -9,21 +9,26 @@ export async function getUsers(setUser) {
   }
 }
 
-export async function CreateUser(Name, Age, Email, setUser) {
+export async function CreateUser(name, age, email, setUser) {
 
-  if (!Name.current.value || !Age.current.value || !Email.current.value) {
+  if (!name.current.value || !email.current.value) {
     alert('Please fill in all fields.')
     return
   }
 
-  const newUser = {
-    name: Name.current.value,
-    age: parseInt(Age.current.value),
-    email: Email.current.value
+  if (isNaN(age.current.value) || age.current.value <= 0) {
+    alert('Please enter a valid age.')
+    return
   }
-  Name.current.value = ''
-  Age.current.value = ''
-  Email.current.value = ''
+
+  const newUser = {
+    name: name.current.value,
+    age: parseInt(age.current.value),
+    email: email.current.value
+  }
+  name.current.value = ''
+  age.current.value = ''
+  email.current.value = ''
   try {
     const response = await api.post('/users', newUser)
     setUser(prevUsers => [...prevUsers,{ ...newUser, _id: response.data.userId }

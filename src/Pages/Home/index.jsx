@@ -20,7 +20,7 @@ function Home() {
     <form>
       <h1>User registration</h1>
       <input placeholder="Name"   type="text" ref={InputName} />
-      <input placeholder="Age"  type="number" ref={InputAge} />
+      <input placeholder="Age"    type="text" inputMode="numeric" ref={InputAge} />
       <input placeholder="Email" type="email" ref={InputEmail} />
 
       <button type="button" onClick={() => CreateUser(InputName, InputAge, InputEmail, setUser)}> Sign Up</button>
