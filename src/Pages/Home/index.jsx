@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import './styles.css'
 import Trash from '../../assets/trash.png'
 import Edit from '../../assets/edit.png'
-import { getUsers, CreateUser, deleteUser} from '../../Hooks/Home'
+import { getUsers, createUser, deleteUser} from '../../Hooks/Home'
   
 function Home() {
 
@@ -23,7 +23,7 @@ function Home() {
       <input placeholder="Age"    type="text" inputMode="numeric" ref={InputAge} />
       <input placeholder="Email" type="email" ref={InputEmail} />
 
-      <button type="button" onClick={() => CreateUser(InputName, InputAge, InputEmail, setUser)}> Sign Up</button>
+      <button type="button" onClick={() => createUser(InputName, InputAge, InputEmail, setUser)}> Sign Up</button>
     </form>
 
     {user.map(user => (

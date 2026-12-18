@@ -1,5 +1,5 @@
 import api from '../services/api'
-
+import { regexName } from '../utils/Home'
 export async function getUsers(setUser) {
   try {
     const response = await api.get('/users')
@@ -9,10 +9,10 @@ export async function getUsers(setUser) {
   }
 }
 
-export async function CreateUser(name, age, email, setUser) {
+export async function createUser(name, age, email, setUser) {
 
-  if (!name.current.value || !email.current.value) {
-    alert('Please fill in all fields.')
+  if (regexName(name.current.value)){
+    alert('Please enter a valid name.')
     return
   }
 
