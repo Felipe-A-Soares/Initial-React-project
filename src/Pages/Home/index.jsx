@@ -7,9 +7,9 @@ import { getUsers, createUser, deleteUser} from '../../Hooks/Home'
 function Home() {
 
   const [user, setUser] = useState([])
-  const InputName  = useRef()
-  const InputAge = useRef()
-  const InputEmail = useRef()
+  const InputName       = useRef()
+  const InputAge        = useRef()
+  const InputEmail      = useRef()
 
   useEffect(() => {
     getUsers(setUser)
@@ -21,7 +21,7 @@ function Home() {
       <h1>User registration</h1>
       <input placeholder="Name"   type="text" ref={InputName} />
       <input placeholder="Age"    type="text" inputMode="numeric" ref={InputAge} />
-      <input placeholder="Email" type="email" ref={InputEmail} />
+      <input placeholder="Email"  type="email" ref={InputEmail} />
 
       <button type="button" onClick={() => createUser(InputName, InputAge, InputEmail, setUser)}> Sign Up</button>
     </form>

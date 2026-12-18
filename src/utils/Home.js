@@ -14,3 +14,32 @@ const Is_Letter = (char) => {
     const charCode = char.charCodeAt(0);
     return (charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122);
 };
+
+// Return a boolean indicating whether the email is like "user@domain.br || user@domain.com.br"
+export const regexEmail = (email) => {
+
+    for (let i = 0; i < email.length; i++) {
+        const charCode = email.charCodeAt(i);
+        if (charCode === 64) {
+            for (let j = i + 1; j < email.length; j++) {
+                const charCodeAfterAt = email.charCodeAt(j);
+                if (charCodeAfterAt === 46) { // com.br || .br
+                    let domain = email.substring(j + 1);
+                    if (domain.length == 2) { // .br
+                        if (Is_Letter(domain[0]) && Is_Letter(domain[1]))
+                            return false;
+                    }
+                    else { // com.br
+                        if (Is_Letter(domain[0]) &&
+                            Is_Letter(domain[1]) &&
+                            Is_Letter(domain[2]))
+                            if (domain[3] === 46) // .br
+                                if (Is_Letter(domain[4]) && Is_Letter(domain[5]) && domain.length === 6)
+                                    return false;
+                    }
+                }
+            }
+        }
+    }
+    return true;
+};

@@ -1,5 +1,5 @@
 import api from '../services/api'
-import { regexName } from '../utils/Home'
+import { regexName, regexEmail } from '../utils/Home'
 export async function getUsers(setUser) {
   try {
     const response = await api.get('/users')
@@ -16,8 +16,13 @@ export async function createUser(name, age, email, setUser) {
     return
   }
 
-  if (isNaN(age.current.value) || age.current.value <= 0) {
+  if (isNaN(age.current.value) || age.current.value <= 0 || age.current.value > 120) {
     alert('Please enter a valid age.')
+    return
+  }
+
+  if (regexEmail(email.current.value)) {
+    alert('Please enter a valid email.')
     return
   }
 
@@ -45,7 +50,8 @@ export async function createUser(name, age, email, setUser) {
 export async function deleteUser(id, setUser) {
   
   try {
-    await api.patch(`/users/${id}`, { active: false })
+    await api.delete(`/users/${id}`)
+    //await api.patch(`/users/${id}`, { active: false })
     setUser(prevUsers => prevUsers.filter(user => user._id !== id))
   } catch (error) {
     console.error('Error deleting user:', error)
