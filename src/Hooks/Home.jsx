@@ -1,5 +1,5 @@
 import api from '../services/api'
-import { regexName, regexEmail } from '../utils/Home'
+import { regexName, regexEmail, regexCPF } from '../utils/Home'
 export async function getUsers(setUser) {
   try {
     const response = await api.get('/users')
@@ -9,10 +9,15 @@ export async function getUsers(setUser) {
   }
 }
 
-export async function createUser(name, age, email, setUser) {
+export async function createUser(name, cpf, age, email, setUser) {
 
   if (regexName(name.current.value)){
     alert('Please enter a valid name.')
+    return
+  }
+
+  if(regexCPF(cpf.current.value)){
+    alert('Please enter a valid CPF.')
     return
   }
 
@@ -32,6 +37,7 @@ export async function createUser(name, age, email, setUser) {
     email: email.current.value
   }
   name.current.value = ''
+  cpf.current.value = ''
   age.current.value = ''
   email.current.value = ''
   try {
@@ -57,3 +63,12 @@ export async function deleteUser(id, setUser) {
     console.error('Error deleting user:', error)
   }
 }
+
+export const handleCPFInput = (event) => {
+    const digits = event.currentTarget.value.replace(/\D/g, '').slice(0, 11)
+
+    event.currentTarget.value = digits
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+  }

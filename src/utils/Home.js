@@ -10,6 +10,11 @@ export const regexName = (name) => {
     return false;
 }
 
+// Return a boolean indicating whether the CPF does not contain exactly 11 digits
+export const regexCPF = (cpf) => {
+    return cpf.replace(/\D/g, '').length !== 11;
+};
+
 const Is_Letter = (char) => {
     const charCode = char.charCodeAt(0);
     return (charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122);

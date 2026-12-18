@@ -2,12 +2,13 @@ import { useState, useRef, useEffect } from 'react'
 import './styles.css'
 import Trash from '../../assets/trash.png'
 import Edit from '../../assets/edit.png'
-import { getUsers, createUser, deleteUser} from '../../Hooks/Home'
+import { getUsers, createUser, deleteUser, handleCPFInput } from '../../Hooks/Home'
   
 function Home() {
 
   const [user, setUser] = useState([])
   const InputName       = useRef()
+  const InputCPF        = useRef()
   const InputAge        = useRef()
   const InputEmail      = useRef()
 
@@ -20,17 +21,19 @@ function Home() {
     <form>
       <h1>User registration</h1>
       <input placeholder="Name"   type="text" ref={InputName} />
+      <input placeholder="CPF"    type="text" inputMode='numeric' ref={InputCPF} maxLength="14" onInput={handleCPFInput} />
       <input placeholder="Age"    type="text" inputMode="numeric" ref={InputAge} />
       <input placeholder="Email"  type="email" ref={InputEmail} />
 
-      <button type="button" onClick={() => createUser(InputName, InputAge, InputEmail, setUser)}> Sign Up</button>
+      <button type="button" onClick={() => createUser(InputName, InputCPF, InputAge, InputEmail, setUser)}> Sign Up</button>
     </form>
 
     {user.map(user => (
       <div className='Card_User' key={user._id}>
         <div>
           <p>Name:  <span>{user.name}</span></p>
-          <p>Age: <span>{user.age}</span></p>
+          <p>CPF:   <span>{user.cpf}</span></p>
+          <p>Age:   <span>{user.age}</span></p>
           <p>Email: <span>{user.email}</span></p>
 
           <div className='buttons'>
