@@ -38,8 +38,9 @@ export async function CreateUser(Name, Age, Email, setUser) {
 }
 
 export async function deleteUser(id, setUser) {
+  
   try {
-    await api.delete(`/users/${id}`)
+    await api.patch(`/users/${id}`, { active: false })
     setUser(prevUsers => prevUsers.filter(user => user._id !== id))
   } catch (error) {
     console.error('Error deleting user:', error)
