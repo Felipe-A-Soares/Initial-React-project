@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react'
 import './styles.css'
 import Trash from '../../assets/trash.png'
+import Edit from '../../assets/edit.png'
 import { getUsers, CreateUser, deleteUser} from '../../Hooks/Home'
   
 function Home() {
@@ -32,9 +33,14 @@ function Home() {
           <p>Age: <span>{user.age}</span></p>
           <p>Email: <span>{user.email}</span></p>
 
-          <button className="delete" type="button" onClick={() => deleteUser(user._id, setUser)}>
-            <img src={Trash} alt="Delete" />
-          </button>
+          <div className='buttons'>
+            <button className="edit" type="button">
+              <img src={Edit} alt="Edit" />
+            </button>
+            <button className="delete" type="button" onClick={() => deleteUser(user._id, setUser)}>
+              <img src={Trash} alt="Delete" />
+            </button>
+          </div>
         </div>
       </div>
     ))}
