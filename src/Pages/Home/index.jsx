@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react'
 import './styles.css'
 import Trash from '../../assets/trash.png'
 import Edit from '../../assets/edit.png'
-import { getUsers, createUser, deleteUser, handleCPFInput } from '../../Hooks/Home'
+import { getUsers, createUser, deleteUser, handleCPFInput, formatCPF } from '../../Hooks/Home'
   
 function Home() {
 
@@ -32,7 +32,7 @@ function Home() {
       <div className='Card_User' key={user._id}>
         <div>
           <p>Name:  <span>{user.name}</span></p>
-          <p>CPF:   <span>{user.cpf}</span></p>
+          <p>CPF:   <span>{formatCPF(user.cpf)}</span></p>
           <p>Age:   <span>{user.age}</span></p>
           <p>Email: <span>{user.email}</span></p>
 

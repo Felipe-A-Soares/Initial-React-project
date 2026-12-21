@@ -34,6 +34,7 @@ export async function createUser(name, cpf, age, email, setUser) {
   const newUser = {
     name: name.current.value,
     age: parseInt(age.current.value),
+    cpf: cpf.current.value.replace(/\D/g, ''),
     email: email.current.value
   }
   name.current.value = ''
@@ -56,19 +57,23 @@ export async function createUser(name, cpf, age, email, setUser) {
 export async function deleteUser(id, setUser) {
   
   try {
-    await api.delete(`/users/${id}`)
-    //await api.patch(`/users/${id}`, { active: false })
+    //await api.delete(`/users/${id}`)
+    await api.patch(`/users/${id}`, { active: false })
     setUser(prevUsers => prevUsers.filter(user => user._id !== id))
   } catch (error) {
     console.error('Error deleting user:', error)
   }
 }
 
-export const handleCPFInput = (event) => {
-    const digits = event.currentTarget.value.replace(/\D/g, '').slice(0, 11)
+export const formatCPF = (value) => {
+    const digits = String(value ?? '').replace(/\D/g, '').slice(0, 11)
 
-    event.currentTarget.value = digits
+    return digits
       .replace(/(\d{3})(\d)/, '$1.$2')
       .replace(/(\d{3})(\d)/, '$1.$2')
       .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
-  }
+}
+
+export const handleCPFInput = (event) => {
+    event.currentTarget.value = formatCPF(event.currentTarget.value)
+}
