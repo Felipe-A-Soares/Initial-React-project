@@ -52,7 +52,7 @@ h1{
 }
 
 /*/////////////////////////////////////////////////////
-// FORMULARIO
+// FORM
 ////////////////////////////////////////////////////*/
 
 form{
@@ -95,7 +95,7 @@ form{
 }
 
 /*/////////////////////////////////////////////////////
-// CARD USUARIO
+// CARD USER
 ////////////////////////////////////////////////////*/
 
 .Card_User{
@@ -144,5 +144,60 @@ form{
   & button:hover{
     opacity: 0.5;
   }
-  
+
+/*/////////////////////////////////////////////////////
+// CARD USER EDIT
+////////////////////////////////////////////////////*/
+
+  & .edit-fields{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 0;
+
+    & label{
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    & input{
+      height: 36px;
+      border: 1px solid #48456c;
+      border-radius: 8px;
+      padding: 0 10px;
+      background-color: #363653;
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+    }
+  }
+
+  & .edit-actions{
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    width: auto;
+    padding: 0;
+  }
+
+  & .save,
+  & .cancel{
+    width: 50px;
+    border-radius: 30px;
+    height: 36px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  & .save{
+    background-color: #00ff15;
+  }
+
+  & .cancel{
+    background-color: #ff0000;
+  }
 }

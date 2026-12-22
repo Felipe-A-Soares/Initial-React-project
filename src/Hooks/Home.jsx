@@ -9,49 +9,52 @@ export async function getUsers(setUser) {
   }
 }
 
-export async function createUser(name, cpf, age, email, setUser) {
-
-  if (regexName(name.current.value)){
-    alert('Please enter a valid name.')
-    return
+export async function createUser(userData, setUser, id = null) {
+  if (regexName(userData.name)) {
+    return { success: false, message: 'Please enter a valid name.' }
   }
 
-  if(regexCPF(cpf.current.value)){
-    alert('Please enter a valid CPF.')
-    return
+  if (regexCPF(userData.cpf)) {
+    return { success: false, message: 'Please enter a valid CPF.' }
   }
 
-  if (isNaN(age.current.value) || age.current.value <= 0 || age.current.value > 120) {
-    alert('Please enter a valid age.')
-    return
+  if (isNaN(userData.age) || userData.age <= 0 || userData.age > 130) {
+    return { success: false, message: 'Please enter a valid age.' }
   }
 
-  if (regexEmail(email.current.value)) {
-    alert('Please enter a valid email.')
-    return
+  if (regexEmail(userData.email)) {
+    return { success: false, message: 'Please enter a valid email.' }
   }
 
-  const newUser = {
-    name: name.current.value,
-    age: parseInt(age.current.value),
-    cpf: cpf.current.value.replace(/\D/g, ''),
-    email: email.current.value
+  const savedUser = {
+    name: userData.name,
+    cpf: userData.cpf.replace(/\D/g, ''),
+    age: parseInt(userData.age, 10),
+    email: userData.email
   }
-  name.current.value = ''
-  cpf.current.value = ''
-  age.current.value = ''
-  email.current.value = ''
+
   try {
-    const response = await api.post('/users', newUser)
-    setUser(prevUsers => [...prevUsers,{ ...newUser, _id: response.data.userId }
-    ])
-    return true
-  } catch (error) {
-    console.error('Error creating user:', error)
-    return false
-  }
+    if (id) {
+      await api.patch(`/users/${id}`, savedUser)
+      setUser(prevUsers => prevUsers.map(user =>
+        user._id === id ? { ...user, ...savedUser } : user
+      ))
+    } else {
+      const response = await api.post('/users', savedUser)
+      setUser(prevUsers => [
+        ...prevUsers,
+        { ...savedUser, _id: response.data.userId }
+      ])
+    }
 
-  
+    return { success: true }
+  } catch (error) {
+    console.error(`Error ${id ? 'editing' : 'creating'} user:`, error)
+    return {
+      success: false,
+      message: `Could not ${id ? 'update' : 'create'} the user.`
+    }
+  }
 }
 
 export async function deleteUser(id, setUser) {
