@@ -1,5 +1,49 @@
+import { useEffect, useRef, useState } from 'react'
 import api from '../services/api'
 import { regexName, regexEmail, regexCPF } from '../utils/Home'
+
+export function usePicturePreview() {
+  const [picturePreview, setPicturePreview] = useState('')
+  const PictureInput = useRef()
+
+  useEffect(() => {
+    return () => {
+      if (picturePreview) {
+        URL.revokeObjectURL(picturePreview)
+      }
+    }
+  }, [picturePreview])
+
+  const handlePictureChange = (event) => {
+    const file = event.currentTarget.files?.[0]
+
+    if (file) {
+      setPicturePreview(URL.createObjectURL(file))
+    } else {
+      setPicturePreview('')
+    }
+  }
+
+  const handlePictureClick = () => {
+    if (picturePreview) {
+      if (window.confirm('Remove the selected picture?')) {
+        setPicturePreview('')
+        PictureInput.current.value = ''
+      }
+      return
+    }
+
+    PictureInput.current.click()
+  }
+
+  return {
+    picturePreview,
+    PictureInput,
+    handlePictureChange,
+    handlePictureClick
+  }
+}
+
 export async function getUsers(setUser) {
   try {
     const response = await api.get('/users')

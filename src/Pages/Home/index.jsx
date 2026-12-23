@@ -2,11 +2,18 @@ import { useState, useRef, useEffect } from 'react'
 import './styles.css'
 import Trash from '../../assets/trash.png'
 import Edit from '../../assets/edit.png'
-import { getUsers, createUser, deleteUser, handleCPFInput, formatCPF } from '../../Hooks/Home'
+import Clip from '../../assets/clip.png'
+import { getUsers, createUser, deleteUser, handleCPFInput, formatCPF, usePicturePreview } from '../../Hooks/Home'
   
 function Home() {
 
   const [user, setUser] = useState([])
+  const {
+    picturePreview,
+    PictureInput,
+    handlePictureChange,
+    handlePictureClick
+  } = usePicturePreview()
   const InputName       = useRef()
   const InputCPF        = useRef()
   const InputAge        = useRef()
@@ -25,7 +32,18 @@ function Home() {
       <input placeholder="Age"    type="text" inputMode="numeric" ref={InputAge} />
       <input placeholder="Email"  type="email" ref={InputEmail} />
 
-      <button type="button" onClick={() => createUser(InputName, InputCPF, InputAge, InputEmail, setUser)}> Sign Up</button>
+      <div className='buttons'>
+        <button className="upload-picture" type="button" aria-label="Upload picture" title="Upload picture" onClick={handlePictureClick}>
+          <img
+            className={picturePreview ? 'picture-preview' : 'clip-fallback'}
+            src={picturePreview || Clip}
+            alt=""
+          />
+        </button>
+        <input type="file" accept="image/*" ref={PictureInput} onChange={handlePictureChange} hidden />
+
+        <button className="submit-button" type="button" onClick={() => createUser(InputName, InputCPF, InputAge, InputEmail, setUser)}> Sign Up</button>
+      </div>
     </form>
 
     {user.map(user => (

@@ -81,6 +81,42 @@ form{
     opacity: 0.5;
   }
 
+  & .buttons {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+  }
+
+  & .upload-picture {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    background-color: #fff;
+    flex: 0 0 40px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  & .upload-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  & .upload-picture .picture-preview {
+    object-fit: cover;
+  }
+
+  & .upload-picture .clip-fallback {
+    width: 20px;
+    height: 20px;
+  }
+
+  & .submit-button {
+    flex: 1;
+  }
+
   & input{
     border: 1px solid #48456c;
     border-radius: 30px;
