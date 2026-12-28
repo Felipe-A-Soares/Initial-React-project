@@ -48,3 +48,38 @@ export const regexEmail = (email) => {
     }
     return true;
 };
+
+export const formatCPF = (value) => {
+    const digits = String(value ?? '').replace(/\D/g, '').slice(0, 11)
+
+    return digits
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d)/, '$1.$2')
+      .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+}
+
+export const handleCPFInput = (event) => {
+    event.currentTarget.value = formatCPF(event.currentTarget.value)
+}
+
+export const validateUserData = ({ name, cpf, age, email }) => {
+
+    if (!name.trim() || regexName(name)) {
+        return 'Please enter a valid name.'
+    }
+
+    if (regexCPF(cpf)) {
+        return 'Please enter a valid CPF.'
+    }
+
+    const parsedAge = Number(age)
+    if (!Number.isInteger(parsedAge) || parsedAge <= 0 || parsedAge > 120) {
+        return 'Please enter a valid age.'
+    }
+
+    if (regexEmail(email)) {
+        return 'Please enter a valid email.'
+    }
+
+    return null
+}
