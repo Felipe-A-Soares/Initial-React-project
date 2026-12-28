@@ -96,16 +96,18 @@ The PATCH request used for deactivation sends:
 ```text
 src/
 ├── Hooks/
-│   └── Home.jsx          # API calls and user actions
+│   ├── UseForm.jsx       # Registration form and image preview
+│   ├── UseList.jsx       # User list and edit form
+│   └── UseUsers.jsx      # State and API operations
 ├── Pages/
 │   └── Home/
-│       ├── index.jsx     # Main registration interface
+│       ├── index.jsx     # Main page composition
 │       └── styles.css    # Page styles
-├── assets/              # Edit and delete icons
+├── assets/              # Icons and upload button image
 ├── services/
-│   └── api.js           # Axios API configuration
+│   └── api.js           # Axios configuration and endpoints
 ├── utils/
-│   └── Home.js          # Validation helpers
+│   └── Home.js          # CPF mask and validations
 ├── index.css            # Global styles
 └── main.jsx             # React entry point
 ```

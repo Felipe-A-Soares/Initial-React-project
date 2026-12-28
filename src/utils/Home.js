@@ -63,7 +63,7 @@ export const handleCPFInput = (event) => {
 }
 
 export const validateUserData = ({ name, cpf, age, email }) => {
-
+    
     if (!name.trim() || regexName(name)) {
         return 'Please enter a valid name.'
     }

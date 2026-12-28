@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getUsers, createUser as createUserRequest, updateUser as updateUserRequest, deactivateUser} from '../services/api'
+import { deleteUser as deleteUserRequest } from '../services/api'
 
 export function useUsers() {
   const [users, setUsers] = useState([])
@@ -13,16 +14,12 @@ export function useUsers() {
     async function loadUsers() {
       try {
         const fetchedUsers = await getUsers()
-        if (!ignore) {
-          setUsers(fetchedUsers)
-          setIsLoading(false)
-        }
+        setUsers(fetchedUsers)
+        setIsLoading(false)
       } catch (requestError) {
-        if (!ignore) {
-          console.error('Error fetching users:', requestError)
-          setError('Unable to fetch users.')
-          setIsLoading(false)
-        }
+        console.error('Error fetching users:', requestError)
+        setError('Unable to fetch users.')
+        setIsLoading(false)
       }
     }
 
@@ -59,7 +56,8 @@ export function useUsers() {
 
   async function deleteUser(id) {
     try {
-      await deactivateUser(id)
+      await deleteUserRequest(id)
+      //await deactivateUser(id)
       setUsers(previousUsers =>
         previousUsers.filter(user => user._id !== id)
       )

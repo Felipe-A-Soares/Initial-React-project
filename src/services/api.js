@@ -24,4 +24,8 @@ export async function deactivateUser(id) {
   await api.patch(`/users/${id}`, { active: false })
 }
 
+export async function deleteUser(id) {
+  await api.delete(`/users/${id}`)
+}
+
 export default api;

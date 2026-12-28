@@ -46,9 +46,9 @@ function EditUserForm({ user, onUpdate, onCancel }) {
       <input name="age"    onChange={handleChange} value={values.age}/>
       <input name="email"  onChange={handleChange} value={values.email}/>
 
-      <div className="buttons">
-        <button type="submit">Save</button>
-        <button type="button" onClick={onCancel}>Cancel</button>
+      <div className="edit-actions">
+        <button className="save"   type="submit">Save</button>
+        <button className="cancel" type="button" onClick={onCancel}>Cancel</button>
       </div>
     </form>
   )
@@ -60,17 +60,17 @@ export function UseList({ users, editingId, onEdit, onDelete, onUpdate, onCancel
     <div className="Card_User" key={user._id}>
       {editingId === user._id ? (<EditUserForm user={user} onUpdate={onUpdate} onCancel={onCancelEdit} />)
      : (
-        <div>
+        <div className="card-content">
           <p>Name:  <span>{user.name}</span></p>
           <p>CPF:   <span>{formatCPF(user.cpf)}</span></p>
           <p>Age:   <span>{user.age}</span></p>
           <p>Email: <span>{user.email}</span></p>
 
-          <div className="buttons">
+          <div className="card-actions">
             <button className="edit" type="button" onClick={() => onEdit(user._id)} >
               <img src={Edit} alt="Edit" />
             </button>
-            <button className="delete"type= "button" onClick={() => onDelete(user._id)} >
+            <button className="delete" type= "button" onClick={() => onDelete(user._id)} >
               <img src={Trash} alt="Delete" />
             </button>
           </div>
