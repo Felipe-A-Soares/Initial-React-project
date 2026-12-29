@@ -1,44 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import Clip from '../assets/clip.png'
+import { useRef } from 'react'
+import PictureUpload from '../Components/PictureUpload'
 import { handleCPFInput, validateUserData } from '../utils/Home'
-
-function usePicturePreview() {
-
-  const [picturePreview, setPicturePreview] = useState('')
-  const pictureInput = useRef()
-
-  useEffect(() => {
-    return () => {
-      if (picturePreview) {
-        URL.revokeObjectURL(picturePreview)
-      }
-    }
-  }, [picturePreview])
-
-  function handlePictureChange(event) {
-    const file = event.currentTarget.files?.[0]
-    setPicturePreview(file ? URL.createObjectURL(file) : '')
-  }
-
-  function handlePictureClick() {
-    if (picturePreview) {
-      if (window.confirm('Remove the selected picture?')) {
-        setPicturePreview('')
-        pictureInput.current.value = ''
-      }
-      return
-    }
-
-    pictureInput.current.click()
-  }
-
-  function clearPicture() {
-    setPicturePreview('')
-    pictureInput.current.value = ''
-  }
-
-  return { picturePreview, pictureInput, handlePictureChange, handlePictureClick, clearPicture}
-}
 
 export function UseForm({ onSubmit }) {
 
@@ -46,17 +8,27 @@ export function UseForm({ onSubmit }) {
   const inputCPF = useRef()
   const inputAge = useRef()
   const inputEmail = useRef()
-  const { picturePreview, pictureInput, handlePictureChange, handlePictureClick, clearPicture} = usePicturePreview()
+  const pictureUpload = useRef()
 
   async function handleSubmit(event) {
 
     event.preventDefault()
 
+    let profileImage
+
+    try {
+      profileImage = await pictureUpload.current?.getProfileImage()
+    } catch (error) {
+      window.alert(error.message)
+      return
+    }
+
     const userData = {
       name:  inputName.current.value.trim(),
       cpf:   inputCPF.current.value.replace(/\D/g, ''),
       age:   Number(inputAge.current.value),
-      email: inputEmail.current.value.trim()
+      email: inputEmail.current.value.trim(),
+      profileImage
     }
 
     const validationError = validateUserData({ ...userData, cpf: inputCPF.current.value })
@@ -72,7 +44,7 @@ export function UseForm({ onSubmit }) {
       inputCPF.current.value   = ''
       inputAge.current.value   = ''
       inputEmail.current.value = ''
-      clearPicture()
+      pictureUpload.current?.clear()
     }
   }
 
@@ -86,10 +58,7 @@ export function UseForm({ onSubmit }) {
 
       <div className="buttons">
 
-        <button className="upload-picture" type="button" aria-label="Upload picture" title="Upload picture" onClick={handlePictureClick}>
-          <img className={picturePreview ? 'picture-preview' : 'clip-fallback'} src={picturePreview || Clip} alt="" />
-        </button>
-        <input type="file" accept="image/*" ref={pictureInput} name="picture" onChange={handlePictureChange} hidden />
+        <PictureUpload ref={pictureUpload} />
         <button className="submit-button" type="submit">
           Sign Up
         </button>
